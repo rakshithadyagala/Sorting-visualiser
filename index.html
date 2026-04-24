@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer - Student Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Sorting Visualizer</h1>
+        <p>Bubble | Selection | Insertion</p>
+    </div>
+
+    <div class="controls">
+        <div class="group">
+            <label>Algorithm</label>
+            <select id="algo">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+            </select>
+        </div>
+
+        <div class="group">
+            <button onclick="initSort()" class="btn-main">New Array</button>
+            <button id="prevBtn" onclick="changeStep(-1)" disabled>Prev</button>
+            <button id="nextBtn" onclick="changeStep(1)" disabled>Next</button>
+            <button id="playBtn" onclick="togglePlay()" disabled>Auto Play</button>
+        </div>
+        
+        <div class="group">
+            <label>Delay (ms)</label>
+            <input type="range" id="speed" min="50" max="1000" value="300">
+        </div>
+    </div>
+
+    <div class="visualizer-area" id="container"></div>
+    <div class="step-counter" id="stepDisplay">Step: 0 / 0</div>
+
+    <div class="complexity-card">
+        <h3 id="display-name">Select Algorithm</h3>
+        <div class="complexity-grid">
+            <span class="label">Best Case:</span> <span class="value" id="t-best">-</span>
+            <span class="label">Average Case:</span> <span class="value" id="t-avg">-</span>
+            <span class="label">Worst Case:</span> <span class="value" id="t-worst">-</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
